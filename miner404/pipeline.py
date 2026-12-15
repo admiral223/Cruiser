@@ -1932,7 +1932,7 @@ def run(image: bytes, seed: int, calls: ModelCalls, renderer: Renderer, plan: St
                         (APIConnectionError, CallFailed, WitnessError, ExchangePending, RenderUnavailable))
 
 
-ROUND_COST = {("gpt-6-astra", "high"): (494, 10313), ("gpt-6.2-sol", "xhigh"): (10712, 9125), ("gpt-6.2-sol", "high"): (748, 9575)}
+ROUND_COST = {("gpt-6-astra", "high"): (494, 10313), ("gpt-6.2-astra", "high"): (800, 11000), ("gpt-6.2-sol", "xhigh"): (10712, 9125), ("gpt-6.2-sol", "high"): (748, 9575)}
 SELECT_CALL_CREDITS = 15731
 MODULE_GROWTH = 1.15
 
