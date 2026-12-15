@@ -68,6 +68,16 @@ REPAIR_OFFSET = 5000
 SELECT_ID = 9000
 FINAL_SELECT_ID = 9800
 TEXT_READ_ID = 9985  # the text read-out before the drafts
+# Lettering notes: sent to the module writer only when the text read found text.
+LETTERING_NOTES = (
+    "The library's lettering: inside an `F.paint` callback, `F.text(set, text, x, y, dot, hex, {spacing, bold})` writes "
+    "legible letters with a built-in 5x8 font (A-Z, a-z, 0-9, common signs; `dot` = pixels per font dot; returns the width); "
+    "`F.textWidth(text, dot)` measures. `F.label(text or [lines], {size, bg, color, dot, align})` -> a DataTexture with the text "
+    "centered (size 256, 512 by itself for long text), for `F.mat(0xffffff, {map})`. Never write your own font for these letters. "
+    "The font has Latin letters, digits and common signs only: draw text in any other script (Cyrillic, Greek, Chinese, "
+    "Japanese, Korean, Arabic and others) with your own per-pixel strokes in that part's `F.paint` callback, shaped as the "
+    "photo shows it. Texture memory stays within 4 MB: the textures that carry this text come first, then fewer textured "
+    "kinds (0.5 MB each at the default size 256), `size: 128` for small parts.\n")
 TEXT_CHECK_ID = 9984  # a second, independent text read; only items both reads agree on are passed on
 FACE_ON_ID = 9960  # fo2: the face-on question (only when geometry and photo agree)
 FO_FLAT = 0.21  # fo2: draft height under this fraction of max(width, depth), wrapper tilt removed
@@ -1447,7 +1457,9 @@ class Pipeline:
             return ""
         return ("\n\nVISIBLE TEXT IN THE PHOTO (read once from the photo, letter by letter): reproduce every item below exactly as "
                 "written here, letter by letter (keep unusual spellings), in the same place, colour, style and size, and keep all "
-                "of it in every version of the module; never drop text that another version had.\n" + "\n".join(lines))
+                "of it in every version of the module; never drop text that another version had. Draw each item in Latin letters, digits and common signs with the "
+                "library's built-in font (other scripts by hand, as the photo shows them): `F.label` as the material map of the part that carries it, or `F.text` inside that "
+                "part's `F.paint` texture (`F.paint(512, ...)` for long or small text; one 512 texture uses a quarter of the 4 MB texture memory), large enough to read in the four close-ups.\n" + LETTERING_NOTES + "\n".join(lines))
 
     def run_stages(self, plan: StagePlan) -> str:
         if not self.slant_routed:  # rounds 3 and 5 keep their short guide only when a long thin object slants across the photo
